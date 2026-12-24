@@ -1,0 +1,38 @@
+{
+  "name": "saucedemo-ui-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "description": "End-to-end UI test automation framework for SauceDemo built with Playwright and TypeScript, covering login, shopping cart and checkout workflows.",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "test-automation",
+    "e2e",
+    "ui-testing",
+    "saucedemo"
+  ],
+  "homepage": "https://github.com/tarikbyk/saucedemo-ui-e2e#readme",
+  "bugs": {
+    "url": "https://github.com/tarikbyk/saucedemo-ui-e2e/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tarikbyk/saucedemo-ui-e2e.git"
+  },
+  "license": "UNLICENSED",
+  "author": "Tarik Buyuk (https://github.com/tarikbyk)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.1.2"
+  }
+}
