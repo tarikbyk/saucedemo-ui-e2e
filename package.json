@@ -23,7 +23,8 @@
   "author": "Tarik Buyuk (https://github.com/tarikbyk)",
   "type": "commonjs",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
