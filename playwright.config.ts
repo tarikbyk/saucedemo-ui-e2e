@@ -22,7 +22,7 @@ export default defineConfig({
         headless: true,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
-        trace: 'retain-on-failure',
+        trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
         actionTimeout: 10 * 1000,
         navigationTimeout: 15 * 1000
     },
