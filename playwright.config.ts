@@ -11,7 +11,7 @@ export default defineConfig({
     },
     fullyParallel: true,
     workers: process.env.CI ? 1 : undefined,
-    retries: process.env.CI ? 2 : 1,
+    retries: process.env.CI ? 2 : 0,
     forbidOnly: !!process.env.CI,
     reporter: [
         ['html', { open: 'never' }],
