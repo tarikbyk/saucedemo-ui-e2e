@@ -3,3 +3,10 @@ SauceDemo-Codex.md
 
 # Node modules
 node_modules/
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# env files
+.env
