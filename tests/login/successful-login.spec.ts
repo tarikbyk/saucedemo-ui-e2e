@@ -29,7 +29,13 @@ test('Standard user should log in successfully', async ({ page }) => {
     await expect(productsTitle).toBeVisible();
 
     const inventoryItems = page.locator('[data-test="inventory-item"]');
-    await expect(inventoryItems).toHaveCount(6);
+    const expectedProductCount = 6;
+
+    await expect(inventoryItems).toHaveCount(expectedProductCount);
+
+    for (let i = 0; i < expectedProductCount; i++) {
+        await expect(inventoryItems.nth(i)).toBeVisible();
+    }
 
     const loginError = page.getByRole('alert');
     await expect(loginError).toBeHidden();
