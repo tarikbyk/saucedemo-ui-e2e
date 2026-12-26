@@ -20,10 +20,10 @@ test('should display an error message when logging in with a wrong password', as
 
     const loginButton = page.getByRole('button', { name: 'Login' });
     await loginButton.click();
-    await expect(page).toHaveURL('/');
 
     const loginError = page.getByRole('alert');
     await expect(loginError).toBeVisible();
     await expect(loginError).toHaveText(expectedErrorMessage);
+    await expect(page).toHaveURL('/');
 
 });
