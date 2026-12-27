@@ -4,7 +4,7 @@ export class LoginPage {
     private readonly page: Page;
     readonly usernameInput: Locator;
     readonly passwordInput: Locator;
-    readonly loginButton: Locator;
+    private readonly loginButton: Locator;
     readonly loginError: Locator;
 
     constructor(page: Page) {
