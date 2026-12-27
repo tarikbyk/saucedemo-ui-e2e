@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
 
 test('should display an error message when logging in with a wrong password', async ({ page }) => {
     const username = process.env.STANDARD_USER;
@@ -9,21 +10,18 @@ test('should display an error message when logging in with a wrong password', as
         throw new Error('STANDARD_USER environment variable is missing or empty');
     }
 
-    await page.goto('/');
-    const usernameInput = page.getByRole('textbox', { name: 'Username' });
-    await usernameInput.fill(username);
-    await expect(usernameInput).toHaveValue(username);
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
 
-    const passwordInput = page.getByLabel('Password');
-    await passwordInput.fill(wrongPassword);
-    await expect(passwordInput).toHaveValue(wrongPassword);
+    await loginPage.enterUsername(username);
+    await loginPage.enterPassword(wrongPassword);
 
-    const loginButton = page.getByRole('button', { name: 'Login' });
-    await loginButton.click();
+    await expect(loginPage.usernameInput).toHaveValue(username);
+    await expect(loginPage.passwordInput).toHaveValue(wrongPassword);
 
-    const loginError = page.getByRole('alert');
-    await expect(loginError).toBeVisible();
-    await expect(loginError).toHaveText(expectedErrorMessage);
+    await loginPage.clickLogin();
+
+    await expect(loginPage.loginError).toBeVisible();
+    await expect(loginPage.loginError).toHaveText(expectedErrorMessage);
     await expect(page).toHaveURL('/');
-
 });
