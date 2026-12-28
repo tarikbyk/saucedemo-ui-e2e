@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
+import { loginErrorMessages } from '../../data/errorMessages';
 
 test('should display an error message when logging in with a wrong password', async ({ page }) => {
     const username = process.env.STANDARD_USER;
     const wrongPassword = 'wrongpassword';
-    const expectedErrorMessage = 'Epic sadface: Username and password do not match any user in this service';
 
     if (!username) {
         throw new Error('STANDARD_USER environment variable is missing or empty');
@@ -22,6 +22,6 @@ test('should display an error message when logging in with a wrong password', as
     await loginPage.clickLogin();
 
     await expect(loginPage.loginError).toBeVisible();
-    await expect(loginPage.loginError).toHaveText(expectedErrorMessage);
+    await expect(loginPage.loginError).toHaveText(loginErrorMessages.invalidCredentials);
     await expect(page).toHaveURL('/');
 });
