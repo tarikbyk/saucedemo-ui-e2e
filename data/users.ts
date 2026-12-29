@@ -1,28 +1,28 @@
 export type LoginUser = {
     name: string;
-    username: string | undefined;
+    usernameKey: string;
     isSlow: boolean;
 };
 
 export const otherValidUsers = [
     {
         name: 'Problem User',
-        username: process.env.PROBLEM_USER,
+        usernameKey: 'PROBLEM_USER',
         isSlow: false,
     },
     {
         name: 'Performance Glitch User',
-        username: process.env.PERFORMANCE_GLITCH_USER,
+        usernameKey: 'PERFORMANCE_GLITCH_USER',
         isSlow: true,
     },
     {
         name: 'Error User',
-        username: process.env.ERROR_USER,
+        usernameKey: 'ERROR_USER',
         isSlow: false,
     },
     {
         name: 'Visual User',
-        username: process.env.VISUAL_USER,
+        usernameKey: 'VISUAL_USER',
         isSlow: false,
     },
 ] as const satisfies readonly LoginUser[];

@@ -1,16 +1,9 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures';
+import { getRequiredEnv } from '../../utils/env';
 import { loginErrorMessages } from '../../data/errorMessages';
 
-test('should display an error message when username is empty', async ({ page }) => {
-    const password = process.env.PASSWORD;
-
-    if(!password) {
-        throw new Error('PASSWORD environment variable is missing or empty');
-    }
-
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
+test('should display an error message when username is empty', async ({ page, loginPage }) => {
+    const password = getRequiredEnv('PASSWORD');
 
     await loginPage.enterPassword(password);
 
