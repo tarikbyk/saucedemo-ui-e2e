@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 import { loginErrorMessages } from '../../data/errorMessages';
 
-test('should display an error message when user is invalid', async ({page}) => {
+test('should display an error message when username is invalid', async ({ page }) => {
     const invalidUsername = 'invalid_user';
     const password = process.env.PASSWORD;
 

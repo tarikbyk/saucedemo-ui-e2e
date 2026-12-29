@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 import { loginErrorMessages } from '../../data/errorMessages';
 
-test('Should display an error message when user name is empty', async ({page}) => {
+test('should display an error message when username is empty', async ({ page }) => {
     const password = process.env.PASSWORD;
 
     if(!password) {
