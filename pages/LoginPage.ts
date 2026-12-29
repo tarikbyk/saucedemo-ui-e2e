@@ -6,6 +6,7 @@ export class LoginPage {
     readonly passwordInput: Locator;
     private readonly loginButton: Locator;
     readonly loginError: Locator;
+    private readonly dismissErrorButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +14,7 @@ export class LoginPage {
         this.passwordInput = this.page.getByLabel('Password');
         this.loginButton = this.page.getByRole('button', { name: 'Login' });
         this.loginError = this.page.getByRole('alert');
+        this.dismissErrorButton = this.page.locator('[data-test="error-button"]');
     }
 
     async goto(): Promise<void> {
@@ -35,5 +37,9 @@ export class LoginPage {
         await this.enterUsername(username);
         await this.enterPassword(password);
         await this.clickLogin();
+    }
+
+    async dismissError(): Promise<void> {
+        await this.dismissErrorButton.click();
     }
 }
