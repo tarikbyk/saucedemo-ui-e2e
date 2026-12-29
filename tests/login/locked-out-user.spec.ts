@@ -1,10 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures';
+import { getRequiredEnv } from '../../utils/env';
 import { loginErrorMessages } from '../../data/errorMessages';
 
-test('should prevent a locked out user from logging in', async ({ page }) => {
-    const username = process.env.LOCKED_OUT_USER;
-    const password = process.env.PASSWORD;
+test('should prevent a locked out user from logging in', async ({ page, loginPage }) => {
+    const username = getRequiredEnv('LOCKED_OUT_USER');
+    const password = getRequiredEnv('PASSWORD');
 
     if (!username) {
         throw new Error('LOCKED_OUT_USER environment variable is missing or empty');
@@ -13,9 +13,6 @@ test('should prevent a locked out user from logging in', async ({ page }) => {
     if (!password) {
         throw new Error('PASSWORD environment variable is missing or empty');
     }
-
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
 
     await loginPage.login(username, password);
 

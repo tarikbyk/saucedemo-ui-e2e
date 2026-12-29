@@ -1,26 +1,15 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures';
 import { otherValidUsers } from '../../data/users';
+import { getRequiredEnv } from '../../utils/env';
 
 for (const user of otherValidUsers) {
-    test(`${user.name} should log in successfully`, async ({ page }) => {
-        const username = user.username;
-        const password = process.env.PASSWORD;
-
-        if (!username) {
-            throw new Error(`Username is missing or empty for ${user.name}`);
-        }
-
-        if (!password) {
-            throw new Error('PASSWORD environment variable is missing or empty');
-        }
+    test(`${user.name} should log in successfully`, async ({ page, loginPage }) => {
+        const username = getRequiredEnv(user.usernameKey);
+        const password = getRequiredEnv('PASSWORD');
 
         if (user.isSlow) {
             test.slow();
         }
-
-        const loginPage = new LoginPage(page);
-        await loginPage.goto();
 
         await loginPage.login(username, password);
 

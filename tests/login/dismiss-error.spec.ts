@@ -1,10 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures';
 import { loginErrorMessages } from '../../data/errorMessages';
 
-test('should dismiss the login error message when the close button is clicked', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
+test('should dismiss the login error message when the close button is clicked', async ({ page, loginPage }) => {
 
     await loginPage.clickLogin();
 

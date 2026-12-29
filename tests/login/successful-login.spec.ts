@@ -1,9 +1,9 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures';
+import { getRequiredEnv } from '../../utils/env';
 
-test('Standard user should log in successfully', async ({ page }) => {
-    const username = process.env.STANDARD_USER;
-    const password = process.env.PASSWORD;
+test('Standard user should log in successfully', async ({ page, loginPage }) => {
+    const username = getRequiredEnv('STANDARD_USER');
+    const password = getRequiredEnv('PASSWORD');
 
     if (!username) {
         throw new Error('STANDARD_USER environment variable is missing or empty');
@@ -12,9 +12,6 @@ test('Standard user should log in successfully', async ({ page }) => {
     if (!password) {
         throw new Error('PASSWORD environment variable is missing or empty');
     }
-
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
 
     await loginPage.enterUsername(username);
     await expect(loginPage.usernameInput).toHaveValue(username);
