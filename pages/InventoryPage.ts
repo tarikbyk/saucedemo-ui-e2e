@@ -1,32 +1,38 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class InventoryPage {
-    private readonly page: Page;
+export class InventoryPage extends BasePage {
     readonly productsTitle: Locator;
     readonly inventoryItems: Locator;
-    readonly cartBadge: Locator;
-    private readonly menuButton: Locator;
-    private readonly logoutLink: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
+
         this.productsTitle = this.page.getByText('Products', { exact: true });
         this.inventoryItems = this.page.locator('[data-test="inventory-item"]');
-        this.cartBadge = this.page.locator('[data-test="shopping-cart-badge"]');
-        this.menuButton = this.page.locator('#react-burger-menu-btn');
-        this.logoutLink = this.page.locator('[data-test="logout-sidebar-link"]');
     }
 
-    async openMenu(): Promise<void> {
-        await this.menuButton.click();
+    private getProductCard(productName: string): Locator {
+        return this.inventoryItems.filter({
+            has: this.page.getByText(productName, { exact: true }),
+        });
     }
 
-    async clickLogout(): Promise<void> {
-        await this.logoutLink.click();
+    getAddToCartButton(productName: string): Locator {
+        return this.getProductCard(productName)
+            .getByRole('button', { name: 'Add to cart', exact: true });
     }
 
-    async logout(): Promise<void> {
-        await this.openMenu();
-        await this.clickLogout();
+    getRemoveButton(productName: string): Locator {
+        return this.getProductCard(productName)
+            .getByRole('button', { name: 'Remove', exact: true });
+    }
+
+    async addProductToCart(productName: string): Promise<void> {
+        await this.getAddToCartButton(productName).click();
+    }
+
+    async removeProductFromCart(productName: string): Promise<void> {
+        await this.getRemoveButton(productName).click();
     }
 }

@@ -1,13 +1,18 @@
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
+import { getRequiredEnv } from '../utils/env';
+import { CartPage } from '../pages/CartPage';
 
 type Fixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
+    cartPage: CartPage;
+    loggedIn: InventoryPage;
 };
 
 export const test = base.extend<Fixtures>({
+
     loginPage: async ({ page }, use) => {
         const loginPage = new LoginPage(page);
         await loginPage.goto();
@@ -20,6 +25,24 @@ export const test = base.extend<Fixtures>({
 
         await use(inventoryPage);
     },
+
+    cartPage: async ({ page }, use) => {
+        const cartPage = new CartPage(page);
+
+        await use(cartPage);
+    },
+
+    loggedIn: async ({ page, loginPage, inventoryPage }, use) => {
+        const username = getRequiredEnv('STANDARD_USER');
+        const password = getRequiredEnv('PASSWORD');
+
+        await loginPage.login(username, password);
+
+        await expect(page).toHaveURL('/inventory.html');
+        await expect(inventoryPage.productsTitle).toBeVisible();
+
+        await use(inventoryPage);
+    },
 });
 
-export { expect } from '@playwright/test';
+export { expect };
