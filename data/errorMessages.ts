@@ -3,4 +3,5 @@ export const loginErrorMessages = {
     usernameRequired: 'Epic sadface: Username is required',
     passwordRequired: 'Epic sadface: Password is required',
     lockedOutUser: 'Epic sadface: Sorry, this user has been locked out.',
+    inventoryAccessDenied: "Epic sadface: You can only access '/inventory.html' when you are logged in.",
 } as const;

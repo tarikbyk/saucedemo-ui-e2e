@@ -3,7 +3,7 @@ import { otherValidUsers } from '../../data/users';
 import { getRequiredEnv } from '../../utils/env';
 
 for (const user of otherValidUsers) {
-    test(`${user.name} should log in successfully`, async ({ page, loginPage }) => {
+    test(`${user.name} should log in successfully`, async ({ page, loginPage, inventoryPage }) => {
         const username = getRequiredEnv(user.usernameKey);
         const password = getRequiredEnv('PASSWORD');
 
@@ -14,8 +14,6 @@ for (const user of otherValidUsers) {
         await loginPage.login(username, password);
 
         await expect(page).toHaveURL('/inventory.html');
-
-        const productsTitle = page.getByText('Products', { exact: true });
-        await expect(productsTitle).toBeVisible();
+        await expect(inventoryPage.productsTitle).toBeVisible();
     });
 }
