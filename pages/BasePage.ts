@@ -23,7 +23,7 @@ export abstract class BasePage {
         await this.menuButton.click();
     }
 
-    async clickLogout(): Promise<void> {
+    private async clickLogout(): Promise<void> {
         await this.logoutLink.click();
     }
 

@@ -8,7 +8,7 @@ type Fixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
     cartPage: CartPage;
-    loggedIn: InventoryPage;
+    authenticatedInventoryPage: InventoryPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -32,7 +32,7 @@ export const test = base.extend<Fixtures>({
         await use(cartPage);
     },
 
-    loggedIn: async ({ page, loginPage, inventoryPage }, use) => {
+    authenticatedInventoryPage: async ({ page, loginPage, inventoryPage }, use) => {
         const username = getRequiredEnv('STANDARD_USER');
         const password = getRequiredEnv('PASSWORD');
 

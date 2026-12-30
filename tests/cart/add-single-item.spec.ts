@@ -1,21 +1,21 @@
 import { test, expect } from '../../fixtures';
 import { products } from '../../data/products';
 
-test('should add a single product to the cart', async ({ page, loggedIn, cartPage }) => {
+test('should add a single product to the cart', async ({ page, authenticatedInventoryPage, cartPage }) => {
     const product = products.backpack;
 
-    await expect(loggedIn.cartBadge).toHaveCount(0);
-    await expect(loggedIn.getAddToCartButton(product.name)).toBeVisible();
+    await expect(authenticatedInventoryPage.cartBadge).toHaveCount(0);
+    await expect(authenticatedInventoryPage.getAddToCartButton(product.name)).toBeVisible();
 
-    await loggedIn.addProductToCart(product.name);
+    await authenticatedInventoryPage.addProductToCart(product.name);
 
-    await expect(loggedIn.getRemoveButton(product.name)).toBeVisible();
-    await expect(loggedIn.getAddToCartButton(product.name)).toBeHidden();
+    await expect(authenticatedInventoryPage.getRemoveButton(product.name)).toBeVisible();
+    await expect(authenticatedInventoryPage.getAddToCartButton(product.name)).toBeHidden();
 
-    await expect(loggedIn.cartBadge).toBeVisible();
-    await expect(loggedIn.cartBadge).toHaveText('1');
+    await expect(authenticatedInventoryPage.cartBadge).toBeVisible();
+    await expect(authenticatedInventoryPage.cartBadge).toHaveText('1');
 
-    await loggedIn.openCart();
+    await authenticatedInventoryPage.openCart();
 
     await expect(page).toHaveURL('/cart.html');
     await expect(cartPage.cartTitle).toBeVisible();

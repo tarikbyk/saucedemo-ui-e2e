@@ -1,24 +1,24 @@
 import { test, expect } from '../../fixtures';
 import { products } from '../../data/products';
 
-test('should add multiple products to the cart', async ({ page, loggedIn, cartPage }) => {
+test('should add multiple products to the cart', async ({ page, authenticatedInventoryPage, cartPage }) => {
     const selectedProducts = [
         products.backpack,
         products.bikeLight,
         products.boltTShirt,
     ];
 
-    await expect(loggedIn.cartBadge).toHaveCount(0);
+    await expect(authenticatedInventoryPage.cartBadge).toHaveCount(0);
 
     for (const [index, product] of selectedProducts.entries()) {
-        await loggedIn.addProductToCart(product.name);
+        await authenticatedInventoryPage.addProductToCart(product.name);
 
-        await expect(loggedIn.getRemoveButton(product.name)).toBeVisible();
-        await expect(loggedIn.cartBadge).toBeVisible();
-        await expect(loggedIn.cartBadge).toHaveText(String(index + 1));
+        await expect(authenticatedInventoryPage.getRemoveButton(product.name)).toBeVisible();
+        await expect(authenticatedInventoryPage.cartBadge).toBeVisible();
+        await expect(authenticatedInventoryPage.cartBadge).toHaveText(String(index + 1));
     }
 
-    await loggedIn.openCart();
+    await authenticatedInventoryPage.openCart();
 
     await expect(page).toHaveURL('/cart.html');
     await expect(cartPage.cartTitle).toBeVisible();

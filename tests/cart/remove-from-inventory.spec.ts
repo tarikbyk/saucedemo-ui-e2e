@@ -1,25 +1,25 @@
 import { test, expect } from '../../fixtures';
 import { products } from '../../data/products';
 
-test('should remove a product from the inventory page and keep the remaining product in the cart', async ({ page, loggedIn, cartPage }) => {
+test('should remove a product from the inventory page and keep the remaining product in the cart', async ({ page, authenticatedInventoryPage, cartPage }) => {
     const productToRemove = products.backpack;
     const remainingProduct = products.bikeLight;
 
-    await loggedIn.addProductToCart(productToRemove.name);
-    await loggedIn.addProductToCart(remainingProduct.name);
+    await authenticatedInventoryPage.addProductToCart(productToRemove.name);
+    await authenticatedInventoryPage.addProductToCart(remainingProduct.name);
 
-    await expect(loggedIn.cartBadge).toHaveText('2');
+    await expect(authenticatedInventoryPage.cartBadge).toHaveText('2');
 
-    await loggedIn.removeProductFromCart(productToRemove.name);
+    await authenticatedInventoryPage.removeProductFromCart(productToRemove.name);
 
-    await expect(loggedIn.cartBadge).toHaveText('1');
+    await expect(authenticatedInventoryPage.cartBadge).toHaveText('1');
 
-    await expect(loggedIn.getAddToCartButton(productToRemove.name)).toBeVisible();
-    await expect(loggedIn.getRemoveButton(productToRemove.name)).toBeHidden();
+    await expect(authenticatedInventoryPage.getAddToCartButton(productToRemove.name)).toBeVisible();
+    await expect(authenticatedInventoryPage.getRemoveButton(productToRemove.name)).toBeHidden();
 
-    await expect(loggedIn.getRemoveButton(remainingProduct.name)).toBeVisible();
+    await expect(authenticatedInventoryPage.getRemoveButton(remainingProduct.name)).toBeVisible();
 
-    await loggedIn.openCart();
+    await authenticatedInventoryPage.openCart();
 
     await expect(page).toHaveURL('/cart.html');
     await expect(cartPage.cartTitle).toBeVisible();
