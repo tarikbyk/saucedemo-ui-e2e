@@ -1,4 +1,5 @@
 export interface Product {
+    id?: number;
     name: string;
     price: number;
     description?: string;
@@ -6,6 +7,7 @@ export interface Product {
 
 export const products = {
     backpack: {
+        id: 4,
         name: 'Sauce Labs Backpack',
         price: 29.99,
         description: 'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
