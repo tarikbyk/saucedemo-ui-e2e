@@ -5,6 +5,7 @@ export abstract class BasePage {
     readonly cartBadge: Locator;
     private readonly cartLink: Locator;
     private readonly menuButton: Locator;
+    private readonly closedMenu: Locator;
     private readonly logoutLink: Locator;
 
     constructor(page: Page) {
@@ -12,6 +13,7 @@ export abstract class BasePage {
         this.cartBadge = this.page.locator('[data-test="shopping-cart-badge"]');
         this.cartLink = this.page.locator('[data-test="shopping-cart-link"]');
         this.menuButton = this.page.locator('#react-burger-menu-btn');
+        this.closedMenu = this.page.locator('.bm-menu-wrap[aria-hidden="true"][hidden]');
         this.logoutLink = this.page.locator('[data-test="logout-sidebar-link"]');
     }
 
@@ -20,7 +22,9 @@ export abstract class BasePage {
     }
 
     async openMenu(): Promise<void> {
+        await this.closedMenu.waitFor({ state: 'attached' });
         await this.menuButton.click();
+        await this.logoutLink.waitFor({ state: 'visible' });
     }
 
     private async clickLogout(): Promise<void> {
