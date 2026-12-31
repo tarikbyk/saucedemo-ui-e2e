@@ -3,11 +3,13 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { getRequiredEnv } from '../utils/env';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutStepOnePage } from '../pages/CheckoutStepOnePage';
 
 type Fixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
     cartPage: CartPage;
+    checkoutStepOnePage: CheckoutStepOnePage;
     authenticatedInventoryPage: InventoryPage;
 };
 
@@ -30,6 +32,12 @@ export const test = base.extend<Fixtures>({
         const cartPage = new CartPage(page);
 
         await use(cartPage);
+    },
+
+    checkoutStepOnePage: async ({ page }, use) => {
+        const checkoutStepOnePage = new CheckoutStepOnePage(page);
+
+        await use(checkoutStepOnePage);
     },
 
     authenticatedInventoryPage: async ({ page, loginPage, inventoryPage }, use) => {
