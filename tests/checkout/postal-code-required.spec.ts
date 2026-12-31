@@ -6,10 +6,12 @@ test('should display an error message when postal code is empty', async ({
     page,
     checkoutWithSingleProduct,
 }) => {
-    const customer = validCheckoutInformation;
+    const customer = {
+        ...validCheckoutInformation,
+        postalCode: '',
+    };
 
-    await checkoutWithSingleProduct.enterFirstName(customer.firstName);
-    await checkoutWithSingleProduct.enterLastName(customer.lastName);
+    await checkoutWithSingleProduct.fillCheckoutInformation(customer);
 
     await expect(checkoutWithSingleProduct.postalCodeInput).toHaveValue('');
 

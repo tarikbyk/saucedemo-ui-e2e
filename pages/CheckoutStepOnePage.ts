@@ -1,5 +1,6 @@
 import type { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import type { CheckoutInformation } from '../data/checkoutData';
 
 export class CheckoutStepOnePage extends BasePage {
     readonly checkoutTitle: Locator;
@@ -42,11 +43,9 @@ export class CheckoutStepOnePage extends BasePage {
         await this.cancelButton.click();
     }
 
-    async fillCheckoutInformation(
-        firstName: string,
-        lastName: string,
-        postalCode: string,
-    ): Promise<void> {
+    async fillCheckoutInformation(customer: CheckoutInformation): Promise<void> {
+        const { firstName, lastName, postalCode } = customer;
+
         await this.enterFirstName(firstName);
         await this.enterLastName(lastName);
         await this.enterPostalCode(postalCode);
