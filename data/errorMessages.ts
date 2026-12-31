@@ -8,5 +8,7 @@ export const loginErrorMessages = {
 } as const;
 
 export const checkoutErrorMessages = {
+    firstNameRequired: 'Error: First Name is required',
+    lastNameRequired: 'Error: Last Name is required',
     postalCodeRequired: 'Error: Postal Code is required',
 } as const;
