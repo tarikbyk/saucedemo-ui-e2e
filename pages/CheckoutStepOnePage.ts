@@ -1,0 +1,22 @@
+import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+export class CheckoutStepOnePage extends BasePage {
+    readonly checkoutTitle: Locator;
+    readonly firstNameInput: Locator;
+    readonly lastNameInput: Locator;
+    readonly postalCodeInput: Locator;
+    readonly continueButton: Locator;
+    readonly cancelButton: Locator;
+
+    constructor(page: Page) {
+        super(page);
+
+        this.checkoutTitle = this.page.getByText('Checkout: Your Information', { exact: true });
+        this.firstNameInput = this.page.getByPlaceholder('First Name', { exact: true });
+        this.lastNameInput = this.page.getByPlaceholder('Last Name', { exact: true });
+        this.postalCodeInput = this.page.getByPlaceholder('Zip/Postal Code', { exact: true });
+        this.continueButton = this.page.getByRole('button', { name: 'Continue', exact: true });
+        this.cancelButton = this.page.getByRole('button', { name: 'Cancel', exact: true });
+    }
+}

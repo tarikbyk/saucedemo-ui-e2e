@@ -4,14 +4,18 @@ import { BasePage } from './BasePage';
 export class CartPage extends BasePage {
     readonly cartTitle: Locator;
     readonly cartItems: Locator;
-    private readonly checkoutButton: Locator;
-    private readonly continueShoppingButton: Locator;
+    readonly quantityLabel: Locator;
+    readonly descriptionLabel: Locator;
+    readonly checkoutButton: Locator;
+    readonly continueShoppingButton: Locator;
 
     constructor(page: Page) {
         super(page);
 
         this.cartTitle = this.page.getByText('Your Cart', { exact: true });
         this.cartItems = this.page.locator('[data-test="inventory-item"]');
+        this.quantityLabel = this.page.getByText('QTY', { exact: true });
+        this.descriptionLabel = this.page.getByText('Description', { exact: true });
         this.checkoutButton = this.page.getByRole('button', { name: 'Checkout' });
         this.continueShoppingButton = this.page.getByRole('button', { name: 'Continue Shopping' });
     }
@@ -20,6 +24,16 @@ export class CartPage extends BasePage {
         return this.cartItems.filter({
             has: this.page.getByText(productName, { exact: true }),
         });
+    }
+
+    getProductName(productName: string): Locator {
+        return this.getCartItem(productName)
+            .locator('[data-test="inventory-item-name"]');
+    }
+
+    getProductDescription(productName: string): Locator {
+        return this.getCartItem(productName)
+            .locator('[data-test="inventory-item-desc"]');
     }
 
     getProductPrice(productName: string): Locator {
@@ -32,10 +46,13 @@ export class CartPage extends BasePage {
             .locator('[data-test="item-quantity"]');
     }
 
+    getRemoveButton(productName: string): Locator {
+        return this.getCartItem(productName)
+            .getByRole('button', { name: 'Remove', exact: true });
+    }
+
     async removeProduct(productName: string): Promise<void> {
-        await this.getCartItem(productName)
-            .getByRole('button', { name: 'Remove', exact: true })
-            .click();
+        await this.getRemoveButton(productName).click();
     }
 
     async checkout(): Promise<void> {
