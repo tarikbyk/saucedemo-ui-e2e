@@ -27,6 +27,8 @@
   "type": "commonjs",
   "scripts": {
     "test": "playwright test",
+    "test:stable": "playwright test --grep-invert @known-bug",
+    "test:known-bugs": "playwright test --grep @known-bug",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
