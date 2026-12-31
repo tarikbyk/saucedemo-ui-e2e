@@ -2,9 +2,12 @@ import type { CheckoutInformation } from './checkoutData';
 import { validCheckoutInformation } from './checkoutData';
 import { checkoutErrorMessages } from './errorMessages';
 
-interface CheckoutValidationCase {
+interface CheckoutInputVariation {
     name: string;
     customer: CheckoutInformation;
+}
+
+interface CheckoutValidationCase extends CheckoutInputVariation {
     expectedError: string;
 }
 
@@ -35,11 +38,6 @@ export const requiredFieldCases = [
         expectedError: checkoutErrorMessages.firstNameRequired,
     },
 ] as const satisfies readonly CheckoutValidationCase[];
-
-interface CheckoutInputVariation {
-    name: string;
-    customer: CheckoutInformation;
-}
 
 export const knownBugInputCases = [
     {
