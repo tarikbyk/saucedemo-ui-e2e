@@ -6,6 +6,7 @@ import { CartPage } from '../pages/CartPage';
 import { products } from '../data/products';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { CheckoutStepOnePage } from '../pages/CheckoutStepOnePage';
+import { CheckoutStepTwoPage } from '../pages/CheckoutStepTwoPage';
 
 type Fixtures = {
     loginPage: LoginPage;
@@ -15,6 +16,7 @@ type Fixtures = {
     productDetailsPage: ProductDetailsPage;
     authenticatedInventoryPage: InventoryPage;
     checkoutWithSingleProduct: CheckoutStepOnePage;
+    checkoutStepTwoPage: CheckoutStepTwoPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -42,6 +44,12 @@ export const test = base.extend<Fixtures>({
         const checkoutStepOnePage = new CheckoutStepOnePage(page);
 
         await use(checkoutStepOnePage);
+    },
+
+    checkoutStepTwoPage: async ({ page }, use) => {
+        const checkoutStepTwoPage = new CheckoutStepTwoPage(page);
+
+        await use(checkoutStepTwoPage);
     },
 
     productDetailsPage: async ({ page }, use) => {
