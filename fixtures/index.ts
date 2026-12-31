@@ -3,6 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { getRequiredEnv } from '../utils/env';
 import { CartPage } from '../pages/CartPage';
+import { products } from '../data/products';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { CheckoutStepOnePage } from '../pages/CheckoutStepOnePage';
 
@@ -13,6 +14,7 @@ type Fixtures = {
     checkoutStepOnePage: CheckoutStepOnePage;
     productDetailsPage: ProductDetailsPage;
     authenticatedInventoryPage: InventoryPage;
+    checkoutWithSingleProduct: CheckoutStepOnePage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -58,6 +60,29 @@ export const test = base.extend<Fixtures>({
         await expect(inventoryPage.productsTitle).toBeVisible();
 
         await use(inventoryPage);
+    },
+
+    checkoutWithSingleProduct: async ({
+        page,
+        authenticatedInventoryPage,
+        cartPage,
+        checkoutStepOnePage,
+    }, use) => {
+        const product = products.backpack;
+
+        await authenticatedInventoryPage.addProductToCart(product.name);
+        await authenticatedInventoryPage.openCart();
+
+        await expect(page).toHaveURL('/cart.html');
+        await expect(cartPage.getCartItem(product.name)).toBeVisible();
+        await expect(cartPage.cartItems).toHaveCount(1);
+
+        await cartPage.checkout();
+
+        await expect(page).toHaveURL('/checkout-step-one.html');
+        await expect(checkoutStepOnePage.checkoutTitle).toBeVisible();
+
+        await use(checkoutStepOnePage);
     },
 });
 

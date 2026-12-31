@@ -6,3 +6,7 @@ export const loginErrorMessages = {
     inventoryAccessDenied: "Epic sadface: You can only access '/inventory.html' when you are logged in.",
     cartAccessDenied: "Epic sadface: You can only access '/cart.html' when you are logged in.",
 } as const;
+
+export const checkoutErrorMessages = {
+    postalCodeRequired: 'Error: Postal Code is required',
+} as const;
