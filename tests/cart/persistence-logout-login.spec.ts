@@ -28,8 +28,15 @@ for (const scenario of loginScenarios) {
     }) => {
 
         const product = products.backpack;
+        const standardUsername = getRequiredEnv('STANDARD_USER');
         const username = getRequiredEnv(scenario.usernameKey);
         const password = getRequiredEnv('PASSWORD');
+
+        if (scenario.usernameKey !== 'STANDARD_USER' && username === standardUsername) {
+            throw new Error(
+                `${scenario.usernameKey} must be different from STANDARD_USER`
+            );
+        }
 
         await expect(authenticatedInventoryPage.cartBadge).toHaveCount(0);
 
