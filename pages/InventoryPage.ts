@@ -18,6 +18,12 @@ export class InventoryPage extends BasePage {
         });
     }
 
+    async openProductDetails(productName: string): Promise<void> {
+        await this.getProductCard(productName)
+            .getByText(productName, { exact: true })
+            .click();
+    }
+
     getAddToCartButton(productName: string): Locator {
         return this.getProductCard(productName)
             .getByRole('button', { name: 'Add to cart', exact: true });
