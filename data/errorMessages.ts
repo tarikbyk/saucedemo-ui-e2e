@@ -5,6 +5,7 @@ export const loginErrorMessages = {
     lockedOutUser: 'Epic sadface: Sorry, this user has been locked out.',
     inventoryAccessDenied: "Epic sadface: You can only access '/inventory.html' when you are logged in.",
     cartAccessDenied: "Epic sadface: You can only access '/cart.html' when you are logged in.",
+    checkoutAccessDenied: "Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.",
 } as const;
 
 export const checkoutErrorMessages = {
