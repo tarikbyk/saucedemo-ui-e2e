@@ -1,6 +1,20 @@
 import { test, expect } from '@playwright/test';
-import { products } from '../../data/products';
 import { calculateOrderTotals, formatCurrency } from '../../utils/orderTotals';
+
+const testProducts = {
+    productA: {
+        name: 'Product A',
+        price: 29.99,
+    },
+    productB: {
+        name: 'Product B',
+        price: 9.99,
+    },
+    productC: {
+        name: 'Product C',
+        price: 15.99,
+    },
+} as const;
 
 test.describe('Order total calculations', () => {
 
@@ -15,7 +29,7 @@ test.describe('Order total calculations', () => {
     });
 
     test('should calculate totals for a single product', () => {
-        const totals = calculateOrderTotals([products.backpack]);
+        const totals = calculateOrderTotals([testProducts.productA]);
 
         expect(totals).toEqual({
             itemTotal: 29.99,
@@ -26,9 +40,9 @@ test.describe('Order total calculations', () => {
 
     test('should calculate and round totals for multiple products', () => {
         const totals = calculateOrderTotals([
-            products.backpack,
-            products.bikeLight,
-            products.boltTShirt,
+            testProducts.productA,
+            testProducts.productB,
+            testProducts.productC,
         ]);
 
         expect(totals).toEqual({
