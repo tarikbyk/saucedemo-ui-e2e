@@ -67,7 +67,13 @@ test('should reproduce checkout confirmation with an empty cart after browser ba
     await expect(checkoutCompletePage.completeTitle).toBeVisible();
 
     await expect(checkoutCompletePage.confirmationHeader)
+        .toBeVisible();
+
+    await expect(checkoutCompletePage.confirmationHeader)
         .toHaveText(checkoutCompleteInformation.header);
+
+    await expect(checkoutCompletePage.confirmationMessage)
+        .toBeVisible();
 
     await expect(checkoutCompletePage.confirmationMessage)
         .toHaveText(checkoutCompleteInformation.message);
