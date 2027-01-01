@@ -21,6 +21,9 @@ type Fixtures = {
     checkoutStepTwoPage: CheckoutStepTwoPage;
     checkoutOverviewWithMultipleProducts: CheckoutStepTwoPage;
     checkoutCompletePage: CheckoutCompletePage;
+    checkoutForUser: (
+        usernameKey: 'PROBLEM_USER' | 'ERROR_USER',
+    ) => Promise<CheckoutStepOnePage>;
 };
 
 export const test = base.extend<Fixtures>({
@@ -147,6 +150,44 @@ export const test = base.extend<Fixtures>({
         await expect(checkoutStepTwoPage.overviewTitle).toBeVisible();
 
         await use(checkoutStepTwoPage);
+    },
+
+    checkoutForUser: async ({
+        page,
+        loginPage,
+        inventoryPage,
+        cartPage,
+        checkoutStepOnePage,
+    }, use) => {
+        const startCheckout = async (
+            usernameKey: 'PROBLEM_USER' | 'ERROR_USER',
+        ): Promise<CheckoutStepOnePage> => {
+            const username = getRequiredEnv(usernameKey);
+            const password = getRequiredEnv('PASSWORD');
+            const product = products.backpack;
+
+            await loginPage.login(username, password);
+
+            await expect(page).toHaveURL('/inventory.html');
+            await expect(inventoryPage.productsTitle).toBeVisible();
+
+            await inventoryPage.addProductToCart(product.name);
+            await inventoryPage.openCart();
+
+            await expect(page).toHaveURL('/cart.html');
+            await expect(cartPage.getCartItem(product.name))
+                .toBeVisible();
+
+            await cartPage.checkout();
+
+            await expect(page).toHaveURL('/checkout-step-one.html');
+            await expect(checkoutStepOnePage.checkoutTitle)
+                .toBeVisible();
+
+            return checkoutStepOnePage;
+        };
+
+        await use(startCheckout);
     },
 });
 
