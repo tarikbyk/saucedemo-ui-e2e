@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { products } from '../../data/products';
+import { expectImageLoaded } from '../../utils/assertions';
 
 test('should add and remove a product from the product details page', async ({
     page,
@@ -28,12 +29,7 @@ test('should add and remove a product from the product details page', async ({
 
     const productImage = productDetailsPage.getProductImage(product.name);
 
-    await expect(productImage).toBeVisible();
-    await expect(productImage).toHaveJSProperty('complete', true);
-
-    await expect.poll(async () => {
-        return productImage.evaluate((image: HTMLImageElement) => image.naturalWidth);
-    }).toBeGreaterThan(0);
+    await expectImageLoaded(productImage);
 
     await expect(productDetailsPage.addToCartButton).toBeVisible();
     await expect(productDetailsPage.removeButton).toBeHidden();
