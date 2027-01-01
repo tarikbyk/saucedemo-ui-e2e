@@ -10,6 +10,8 @@ import { CheckoutStepOnePage } from '../pages/CheckoutStepOnePage';
 import { CheckoutStepTwoPage } from '../pages/CheckoutStepTwoPage';
 import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 
+type CheckoutUserKey = 'PROBLEM_USER' | 'ERROR_USER';
+
 type Fixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
@@ -22,7 +24,7 @@ type Fixtures = {
     checkoutOverviewWithMultipleProducts: CheckoutStepTwoPage;
     checkoutCompletePage: CheckoutCompletePage;
     checkoutForUser: (
-        usernameKey: 'PROBLEM_USER' | 'ERROR_USER',
+        usernameKey: CheckoutUserKey,
     ) => Promise<CheckoutStepOnePage>;
 };
 
@@ -160,7 +162,7 @@ export const test = base.extend<Fixtures>({
         checkoutStepOnePage,
     }, use) => {
         const startCheckout = async (
-            usernameKey: 'PROBLEM_USER' | 'ERROR_USER',
+            usernameKey: CheckoutUserKey,
         ): Promise<CheckoutStepOnePage> => {
             const username = getRequiredEnv(usernameKey);
             const password = getRequiredEnv('PASSWORD');
