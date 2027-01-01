@@ -14,6 +14,8 @@ for (const user of otherValidUsers) {
         await loginPage.login(username, password);
 
         await expect(page).toHaveURL('/inventory.html');
-        await expect(inventoryPage.productsTitle).toBeVisible();
+        await expect(inventoryPage.productsTitle).toBeVisible({
+            timeout: user.isSlow ? 15000 : undefined,
+        });
     });
 }
