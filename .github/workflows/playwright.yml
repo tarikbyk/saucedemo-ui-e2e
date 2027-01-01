@@ -79,6 +79,6 @@ jobs:
               uses: actions/upload-artifact@v7
               with:
                 name: playwright-report-${{ matrix.browser }}
-                path: playwright-report/
+                path: ci-report/index.html
                 retention-days: 14
-                if-no-files-found: warn
+                if-no-files-found: error
