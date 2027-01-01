@@ -7,6 +7,7 @@ export class CheckoutCompletePage extends BasePage {
     readonly confirmationMessage: Locator;
     readonly confirmationImage: Locator;
     readonly backHomeButton: Locator;
+    readonly generatePdfButton: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -17,6 +18,10 @@ export class CheckoutCompletePage extends BasePage {
         this.confirmationImage = this.page.locator('[data-test="pony-express"]');
         this.backHomeButton = this.page.getByRole('button', {
             name: 'Back Home',
+            exact: true,
+        });
+        this.generatePdfButton = this.page.getByRole('button', {
+            name: 'Generate PDF order',
             exact: true,
         });
     }

@@ -46,6 +46,12 @@ test('should complete an order successfully and clear the cart', async ({
 
     await expectImageLoaded(checkoutCompletePage.confirmationImage);
 
+    await expect(checkoutCompletePage.generatePdfButton)
+        .toBeVisible();
+
+    await expect(checkoutCompletePage.generatePdfButton)
+        .toBeEnabled();
+
     await expect(checkoutCompletePage.cartBadge).toHaveCount(0);
     await expect(checkoutCompletePage.backHomeButton).toBeVisible();
     await expect(checkoutCompletePage.backHomeButton).toBeEnabled();
