@@ -4,6 +4,7 @@ import {
     validCheckoutInformation,
     checkoutCompleteInformation,
 } from '../../data/checkoutData';
+import { expectImageLoaded } from '../../utils/assertions';
 
 test('should complete an order successfully and clear the cart', async ({
     page,
@@ -43,14 +44,7 @@ test('should complete an order successfully and clear the cart', async ({
     await expect(checkoutCompletePage.confirmationMessage)
         .toHaveText(checkoutCompleteInformation.message);
 
-    await expect(checkoutCompletePage.confirmationImage).toBeVisible();
-
-    await expect.poll(async () => {
-        return checkoutCompletePage.confirmationImage.evaluate(
-            (image: HTMLImageElement) =>
-                image.complete && image.naturalWidth > 0,
-        );
-    }).toBe(true);
+    await expectImageLoaded(checkoutCompletePage.confirmationImage);
 
     await expect(checkoutCompletePage.cartBadge).toHaveCount(0);
     await expect(checkoutCompletePage.backHomeButton).toBeVisible();
