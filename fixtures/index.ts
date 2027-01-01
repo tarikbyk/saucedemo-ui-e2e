@@ -3,7 +3,8 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { getRequiredEnv } from '../utils/env';
 import { CartPage } from '../pages/CartPage';
-import { products } from '../data/products';
+import { products, checkoutProducts } from '../data/products';
+import { validCheckoutInformation } from '../data/checkoutData';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { CheckoutStepOnePage } from '../pages/CheckoutStepOnePage';
 import { CheckoutStepTwoPage } from '../pages/CheckoutStepTwoPage';
@@ -17,6 +18,7 @@ type Fixtures = {
     authenticatedInventoryPage: InventoryPage;
     checkoutWithSingleProduct: CheckoutStepOnePage;
     checkoutStepTwoPage: CheckoutStepTwoPage;
+    checkoutOverviewWithMultipleProducts: CheckoutStepTwoPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -91,6 +93,43 @@ export const test = base.extend<Fixtures>({
         await expect(checkoutStepOnePage.checkoutTitle).toBeVisible();
 
         await use(checkoutStepOnePage);
+    },
+
+    checkoutOverviewWithMultipleProducts: async ({
+        page,
+        authenticatedInventoryPage,
+        cartPage,
+        checkoutStepOnePage,
+        checkoutStepTwoPage,
+    }, use) => {
+        for (const product of checkoutProducts) {
+            await authenticatedInventoryPage.addProductToCart(product.name);
+        }
+
+        await authenticatedInventoryPage.openCart();
+
+        await expect(page).toHaveURL('/cart.html');
+        await expect(cartPage.cartItems).toHaveCount(checkoutProducts.length);
+
+        for (const product of checkoutProducts) {
+            await expect(cartPage.getCartItem(product.name)).toBeVisible();
+        }
+
+        await cartPage.checkout();
+
+        await expect(page).toHaveURL('/checkout-step-one.html');
+        await expect(checkoutStepOnePage.checkoutTitle).toBeVisible();
+
+        await checkoutStepOnePage.fillCheckoutInformation(
+            validCheckoutInformation,
+        );
+
+        await checkoutStepOnePage.clickContinue();
+
+        await expect(page).toHaveURL('/checkout-step-two.html');
+        await expect(checkoutStepTwoPage.overviewTitle).toBeVisible();
+
+        await use(checkoutStepTwoPage);
     },
 });
 
