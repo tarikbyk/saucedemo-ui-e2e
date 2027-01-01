@@ -24,7 +24,11 @@ export class CheckoutStepOnePage extends BasePage {
     }
 
     async enterFirstName(firstName: string): Promise<void> {
-        await this.firstNameInput.fill(firstName);
+        await this.firstNameInput.fill('');
+
+        if (firstName) {
+            await this.firstNameInput.pressSequentially(firstName);
+        }
     }
 
     async enterLastName(lastName: string): Promise<void> {
