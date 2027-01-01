@@ -132,6 +132,15 @@ export const test = base.extend<Fixtures>({
             validCheckoutInformation,
         );
 
+        await expect(checkoutStepOnePage.firstNameInput)
+            .toHaveValue(validCheckoutInformation.firstName);
+
+        await expect(checkoutStepOnePage.lastNameInput)
+            .toHaveValue(validCheckoutInformation.lastName);
+
+        await expect(checkoutStepOnePage.postalCodeInput)
+            .toHaveValue(validCheckoutInformation.postalCode);
+
         await checkoutStepOnePage.clickContinue();
 
         await expect(page).toHaveURL('/checkout-step-two.html');
