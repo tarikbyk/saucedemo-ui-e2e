@@ -26,6 +26,27 @@ export class CheckoutStepTwoPage extends BasePage {
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel', exact: true });
     }
 
+    getOverviewItem(productName: string): Locator {
+        return this.overviewItems.filter({
+            has: this.page.getByText(productName, { exact: true }),
+        });
+    }
+
+    getProductPrice(productName: string): Locator {
+        return this.getOverviewItem(productName)
+            .locator('[data-test="inventory-item-price"]');
+    }
+
+    getProductQuantity(productName: string): Locator {
+        return this.getOverviewItem(productName)
+            .locator('[data-test="item-quantity"]');
+    }
+
+    getProductDescription(productName: string): Locator {
+        return this.getOverviewItem(productName)
+            .locator('[data-test="inventory-item-desc"]');
+    }
+
     async clickFinish(): Promise<void> {
         await this.finishButton.click();
     }

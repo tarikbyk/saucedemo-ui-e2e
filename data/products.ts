@@ -33,3 +33,9 @@ export const products = {
         price: 15.99,
     },
 } as const satisfies Record<string, Product>;
+
+export const checkoutProducts = [
+    products.backpack,
+    products.bikeLight,
+    products.boltTShirt,
+] as const satisfies readonly Product[];

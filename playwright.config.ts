@@ -27,8 +27,9 @@ export default defineConfig({
         navigationTimeout: 15 * 1000
     },
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+        { name: 'unit', testDir: './tests/unit'},
+        { name: 'chromium', testIgnore: '**/unit/**', use: { ...devices['Desktop Chrome'] } },
+        { name: 'firefox', testIgnore: '**/unit/**', use: { ...devices['Desktop Firefox'] } },
+        { name: 'webkit', testIgnore: '**/unit/**', use: { ...devices['Desktop Safari'] } },
     ]
 });

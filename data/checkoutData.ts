@@ -9,3 +9,8 @@ export const validCheckoutInformation = {
     lastName: 'Buyuk',
     postalCode: 'SW1A 1AA',
 } as const satisfies CheckoutInformation;
+
+export const checkoutOverviewInformation = {
+    paymentInformation: 'SauceCard #31337',
+    shippingInformation: 'Free Pony Express Delivery!',
+} as const;
