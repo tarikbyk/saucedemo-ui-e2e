@@ -13,10 +13,15 @@ export default defineConfig({
     workers: process.env.CI ? 1 : undefined,
     retries: process.env.CI ? 2 : 0,
     forbidOnly: !!process.env.CI,
-    reporter: [
-        ['html', { open: 'never' }],
-        ['list']
-    ],
+    reporter: process.env.CI
+        ? [
+            ['list'],
+            ['./reporters/SafeHtmlReporter.ts'],
+        ]
+        : [
+            ['html', { open: 'never' }],
+            ['list'],
+        ],
     use: {
         baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
         headless: true,
